@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const isConfigured = isSupabaseConfigured();
 
-  // Fetch user profile from profiles table
+  
   const fetchProfile = async (userId: string): Promise<UserProfile | null> => {
     if (!isConfigured) return null;
     
@@ -55,13 +55,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    // If Supabase is not configured, skip auth and go straight to demo mode
+    
     if (!isConfigured) {
       setLoading(false);
       return;
     }
 
-    // Get initial session
+   
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     });
 
-    // Listen for auth changes
+    
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
       setSession(session);
       setUser(session?.user ?? null);
@@ -117,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: new Error('Supabase not configured') };
     }
 
-    // First, create the auth user
+    
     const { data, error: authError } = await supabase.auth.signUp({
       email,
       password,
@@ -128,7 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (authError) return { error: authError };
 
-    // Then create the profile
+    
     if (data.user) {
       const { error: profileError } = await supabase.from('profiles').insert({
         id: data.user.id,
